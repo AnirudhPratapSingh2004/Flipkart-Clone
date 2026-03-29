@@ -1,0 +1,689 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Flipkart Clone</title>
+
+  <style>
+
+    /* ============================
+       RESET & BASE STYLES
+       ============================ */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f1f3f6;
+      color: #333;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+
+    /* ============================
+       NAVBAR
+       ============================ */
+    .navbar {
+      background-color: #2874f0;  /* Flipkart blue */
+      padding: 12px 20px;
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    /* Logo */
+    .navbar .logo {
+      color: white;
+      font-size: 22px;
+      font-weight: bold;
+      min-width: 90px;
+    }
+
+    .navbar .logo span {
+      color: #ffe500;
+      font-style: italic;
+      font-size: 11px;
+      display: block;
+      margin-top: -4px;
+    }
+
+    /* Search bar */
+    .search-bar {
+      display: flex;
+      flex: 1;
+      max-width: 600px;
+      background: white;
+      border-radius: 2px;
+      overflow: hidden;
+    }
+
+    .search-bar input {
+      flex: 1;
+      border: none;
+      outline: none;
+      padding: 8px 14px;
+      font-size: 14px;
+    }
+
+    .search-bar button {
+      background-color: #2874f0;
+      color: white;
+      border: none;
+      padding: 8px 20px;
+      cursor: pointer;
+      font-size: 16px;
+    }
+
+    /* Nav links (Login, Cart) */
+    .nav-links {
+      display: flex;
+      gap: 20px;
+      list-style: none;
+      margin-left: auto;
+    }
+
+    .nav-links li {
+      color: white;
+      font-size: 15px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    .nav-links li:hover {
+      text-decoration: underline;
+    }
+
+
+    /* ============================
+       MAIN CONTENT WRAPPER
+       ============================ */
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 16px;
+    }
+
+
+    /* ============================
+       HERO BANNER
+       ============================ */
+    .banner {
+      background: linear-gradient(to right, #1a237e, #2874f0);
+      color: white;
+      text-align: center;
+      padding: 50px 20px;
+      border-radius: 4px;
+      margin-bottom: 16px;
+    }
+
+    .banner h1 {
+      font-size: 36px;
+      margin-bottom: 8px;
+    }
+
+    .banner p {
+      font-size: 16px;
+      margin-bottom: 20px;
+      opacity: 0.9;
+    }
+
+    .banner button {
+      background: white;
+      color: #2874f0;
+      border: none;
+      padding: 10px 28px;
+      font-size: 15px;
+      font-weight: bold;
+      border-radius: 2px;
+      cursor: pointer;
+    }
+
+    .banner button:hover {
+      background: #f0f4ff;
+    }
+
+
+    /* ============================
+       SECTION TITLE
+       ============================ */
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+    }
+
+    .section-header h2 {
+      font-size: 20px;
+      font-weight: bold;
+    }
+
+    .section-header a {
+      background-color: #2874f0;
+      color: white;
+      padding: 8px 18px;
+      font-size: 13px;
+      font-weight: bold;
+      border-radius: 2px;
+    }
+
+    .section-header a:hover {
+      background-color: #1a5dc8;
+    }
+
+
+    /* ============================
+       WHITE CARD WRAPPER
+       ============================ */
+    .card-box {
+      background: white;
+      padding: 20px;
+      border-radius: 4px;
+      margin-bottom: 16px;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.08);
+    }
+
+
+    /* ============================
+       CATEGORY ICONS ROW
+       ============================ */
+    .categories {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .category-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      width: 90px;
+      cursor: pointer;
+      padding: 10px;
+      border-radius: 4px;
+      transition: background 0.2s;
+    }
+
+    .category-item:hover {
+      background: #f0f4ff;
+    }
+
+    .category-item .icon {
+      font-size: 40px;
+    }
+
+    .category-item .label {
+      font-size: 12px;
+      font-weight: bold;
+      text-align: center;
+    }
+
+
+    /* ============================
+       PRODUCT GRID
+       ============================ */
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr); /* 4 columns */
+      gap: 12px;
+    }
+
+    /* Single product card */
+    .product-card {
+      border: 1px solid #e0e0e0;
+      border-radius: 4px;
+      padding: 12px;
+      text-align: center;
+      cursor: pointer;
+      transition: box-shadow 0.2s, transform 0.2s;
+      background: white;
+    }
+
+    .product-card:hover {
+      box-shadow: 0 4px 16px rgba(0,0,0,0.12);
+      transform: translateY(-3px);
+    }
+
+    /* Emoji used as product image */
+    .product-card .product-image {
+      font-size: 64px;
+      background: #f8f8f8;
+      border-radius: 4px;
+      padding: 10px;
+      margin-bottom: 10px;
+    }
+
+    .product-card .product-name {
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 6px;
+      line-height: 1.4;
+    }
+
+    /* Star rating badge */
+    .product-card .rating {
+      display: inline-block;
+      background: #388e3c;  /* green */
+      color: white;
+      font-size: 11px;
+      font-weight: bold;
+      padding: 2px 7px;
+      border-radius: 3px;
+      margin-bottom: 6px;
+    }
+
+    .product-card .price {
+      font-size: 15px;
+      font-weight: bold;
+    }
+
+    .product-card .original-price {
+      font-size: 12px;
+      color: #888;
+      text-decoration: line-through;
+      margin-left: 5px;
+    }
+
+    .product-card .discount {
+      font-size: 12px;
+      color: #388e3c;
+      font-weight: bold;
+      margin-left: 4px;
+    }
+
+
+    /* ============================
+       DEALS OF THE DAY
+       ============================ */
+    .deals-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+    }
+
+    .deal-card {
+      border: 1px solid #e0e0e0;
+      border-radius: 4px;
+      overflow: hidden;
+      cursor: pointer;
+      transition: box-shadow 0.2s, transform 0.2s;
+      background: white;
+    }
+
+    .deal-card:hover {
+      box-shadow: 0 4px 16px rgba(0,0,0,0.12);
+      transform: translateY(-3px);
+    }
+
+    .deal-card .deal-badge {
+      background: #ff6161;  /* red */
+      color: white;
+      font-size: 12px;
+      font-weight: bold;
+      padding: 4px 10px;
+      display: inline-block;
+    }
+
+    .deal-card .deal-image {
+      font-size: 70px;
+      text-align: center;
+      padding: 16px;
+      background: #fafafa;
+    }
+
+    .deal-card .deal-info {
+      padding: 10px 12px;
+      border-top: 1px solid #f0f0f0;
+    }
+
+    .deal-card .deal-name {
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+
+    .deal-card .deal-price {
+      font-size: 15px;
+      font-weight: bold;
+    }
+
+    .deal-card .deal-original {
+      font-size: 12px;
+      color: #888;
+      text-decoration: line-through;
+      margin-left: 5px;
+    }
+
+    .deal-card .deal-off {
+      font-size: 12px;
+      color: #388e3c;
+      font-weight: bold;
+    }
+
+
+    /* ============================
+       FOOTER
+       ============================ */
+    footer {
+      background: #172337;  /* dark navy */
+      color: rgba(255,255,255,0.7);
+      padding: 30px 20px;
+      margin-top: 20px;
+      text-align: center;
+    }
+
+    footer .footer-links {
+      display: flex;
+      justify-content: center;
+      gap: 24px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+
+    footer .footer-links a {
+      font-size: 13px;
+      color: rgba(255,255,255,0.7);
+    }
+
+    footer .footer-links a:hover {
+      color: white;
+    }
+
+    footer .footer-bottom {
+      font-size: 12px;
+      color: rgba(255,255,255,0.4);
+    }
+
+  </style>
+</head>
+<body>
+
+
+  <!-- ==============================
+       NAVBAR
+       ============================== -->
+  <nav class="navbar">
+
+    <!-- Logo -->
+    <div class="logo">
+      Flipkart
+      <span>Explore <b style="color:#ffe500">Plus</b> ✦</span>
+    </div>
+
+    <!-- Search Bar -->
+    <div class="search-bar">
+      <input type="text" placeholder="Search for products, brands and more" />
+      <button>🔍</button>
+    </div>
+
+    <!-- Nav Links -->
+    <ul class="nav-links">
+      <li>Login</li>
+      <li>Become a Seller</li>
+      <li>🛒 Cart</li>
+    </ul>
+
+  </nav>
+
+
+  <!-- ==============================
+       PAGE CONTENT
+       ============================== -->
+  <div class="container">
+
+
+    <!-- ── HERO BANNER ── -->
+    <div class="banner">
+      <h1>🎉 Big Billion Days</h1>
+      <p>Mobiles, Electronics, Fashion & more — Up to 80% Off!</p>
+      <button>Shop Now</button>
+    </div>
+
+
+    <!-- ── SHOP BY CATEGORY ── -->
+    <div class="card-box">
+      <div class="section-header">
+        <h2>Shop by Category</h2>
+        <a href="#">See All</a>
+      </div>
+
+      <div class="categories">
+        <div class="category-item">
+          <span class="icon">📱</span>
+          <span class="label">Mobiles</span>
+        </div>
+        <div class="category-item">
+          <span class="icon">💻</span>
+          <span class="label">Laptops</span>
+        </div>
+        <div class="category-item">
+          <span class="icon">📺</span>
+          <span class="label">TVs</span>
+        </div>
+        <div class="category-item">
+          <span class="icon">👗</span>
+          <span class="label">Fashion</span>
+        </div>
+        <div class="category-item">
+          <span class="icon">🏠</span>
+          <span class="label">Home</span>
+        </div>
+        <div class="category-item">
+          <span class="icon">🍳</span>
+          <span class="label">Kitchen</span>
+        </div>
+        <div class="category-item">
+          <span class="icon">🎮</span>
+          <span class="label">Gaming</span>
+        </div>
+        <div class="category-item">
+          <span class="icon">📚</span>
+          <span class="label">Books</span>
+        </div>
+        <div class="category-item">
+          <span class="icon">💊</span>
+          <span class="label">Health</span>
+        </div>
+        <div class="category-item">
+          <span class="icon">⚽</span>
+          <span class="label">Sports</span>
+        </div>
+      </div>
+    </div>
+
+
+    <!-- ── DEALS OF THE DAY ── -->
+    <div class="card-box">
+      <div class="section-header">
+        <h2>🔥 Deals of the Day</h2>
+        <a href="#">See All Deals</a>
+      </div>
+
+      <div class="deals-grid">
+
+        <div class="deal-card">
+          <span class="deal-badge">52% off</span>
+          <div class="deal-image">📱</div>
+          <div class="deal-info">
+            <div class="deal-name">Samsung Galaxy M34 5G</div>
+            <span class="deal-price">₹14,999</span>
+            <span class="deal-original">₹24,999</span>
+            <div class="deal-off">Save ₹10,000</div>
+          </div>
+        </div>
+
+        <div class="deal-card">
+          <span class="deal-badge">68% off</span>
+          <div class="deal-image">🎧</div>
+          <div class="deal-info">
+            <div class="deal-name">boAt Airdopes 141 TWS</div>
+            <span class="deal-price">₹999</span>
+            <span class="deal-original">₹2,990</span>
+            <div class="deal-off">Save ₹1,991</div>
+          </div>
+        </div>
+
+        <div class="deal-card">
+          <span class="deal-badge">30% off</span>
+          <div class="deal-image">💻</div>
+          <div class="deal-info">
+            <div class="deal-name">Lenovo IdeaPad Slim 3</div>
+            <span class="deal-price">₹34,990</span>
+            <span class="deal-original">₹49,990</span>
+            <div class="deal-off">Save ₹15,000</div>
+          </div>
+        </div>
+
+        <div class="deal-card">
+          <span class="deal-badge">45% off</span>
+          <div class="deal-image">⌚</div>
+          <div class="deal-info">
+            <div class="deal-name">Noise ColorFit Pro 5</div>
+            <span class="deal-price">₹2,499</span>
+            <span class="deal-original">₹5,499</span>
+            <div class="deal-off">Save ₹3,000</div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+
+    <!-- ── BESTSELLING PRODUCTS ── -->
+    <div class="card-box">
+      <div class="section-header">
+        <h2>⭐ Bestselling Products</h2>
+        <a href="#">View All</a>
+      </div>
+
+      <div class="product-grid">
+
+        <div class="product-card">
+          <div class="product-image">📱</div>
+          <div class="product-name">iPhone 15 128GB Blue</div>
+          <div class="rating">4.7 ★</div>
+          <div>
+            <span class="price">₹69,999</span>
+            <span class="original-price">₹79,900</span>
+            <span class="discount">12% off</span>
+          </div>
+        </div>
+
+        <div class="product-card">
+          <div class="product-image">👟</div>
+          <div class="product-name">Nike Air Max Running Shoes</div>
+          <div class="rating">4.4 ★</div>
+          <div>
+            <span class="price">₹4,999</span>
+            <span class="original-price">₹8,999</span>
+            <span class="discount">44% off</span>
+          </div>
+        </div>
+
+        <div class="product-card">
+          <div class="product-image">🛋️</div>
+          <div class="product-name">3-Seater Fabric Sofa Grey</div>
+          <div class="rating">4.3 ★</div>
+          <div>
+            <span class="price">₹12,999</span>
+            <span class="original-price">₹29,999</span>
+            <span class="discount">57% off</span>
+          </div>
+        </div>
+
+        <div class="product-card">
+          <div class="product-image">🎮</div>
+          <div class="product-name">PlayStation 5 Console</div>
+          <div class="rating">4.8 ★</div>
+          <div>
+            <span class="price">₹39,990</span>
+            <span class="original-price">₹49,990</span>
+            <span class="discount">20% off</span>
+          </div>
+        </div>
+
+        <div class="product-card">
+          <div class="product-image">📺</div>
+          <div class="product-name">Mi 43" 4K Smart TV</div>
+          <div class="rating">4.5 ★</div>
+          <div>
+            <span class="price">₹27,999</span>
+            <span class="original-price">₹50,999</span>
+            <span class="discount">45% off</span>
+          </div>
+        </div>
+
+        <div class="product-card">
+          <div class="product-image">👗</div>
+          <div class="product-name">Women's Ethnic Kurta Set</div>
+          <div class="rating">4.2 ★</div>
+          <div>
+            <span class="price">₹699</span>
+            <span class="original-price">₹1,999</span>
+            <span class="discount">65% off</span>
+          </div>
+        </div>
+
+        <div class="product-card">
+          <div class="product-image">🍳</div>
+          <div class="product-name">Prestige Induction Cooktop</div>
+          <div class="rating">4.3 ★</div>
+          <div>
+            <span class="price">₹1,899</span>
+            <span class="original-price">₹3,495</span>
+            <span class="discount">46% off</span>
+          </div>
+        </div>
+
+        <div class="product-card">
+          <div class="product-image">📚</div>
+          <div class="product-name">Atomic Habits — James Clear</div>
+          <div class="rating">4.9 ★</div>
+          <div>
+            <span class="price">₹299</span>
+            <span class="original-price">₹499</span>
+            <span class="discount">40% off</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+
+  </div><!-- end .container -->
+
+
+  <!-- ==============================
+       FOOTER
+       ============================== -->
+  <footer>
+    <div class="footer-links">
+      <a href="#">About Us</a>
+      <a href="#">Careers</a>
+      <a href="#">Press</a>
+      <a href="#">Help Center</a>
+      <a href="#">Return Policy</a>
+      <a href="#">Privacy Policy</a>
+      <a href="#">Terms of Use</a>
+      <a href="#">Sell on Flipkart</a>
+    </div>
+    <div class="footer-bottom">
+      © 2007–2025 Flipkart.com — Made with ❤️ in India
+    </div>
+  </footer>
+
+
+</body>
+</html>
